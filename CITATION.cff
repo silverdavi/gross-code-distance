@@ -7,6 +7,7 @@ authors:
     given-names: "David H."
     orcid: "https://orcid.org/0000-0002-3071-304X"
     affiliation: Remiza
+doi: 10.5281/zenodo.25641216
 repository-code: "https://github.com/silverdavi/gross-code-distance"
 license: MIT
 version: "1.0.0"

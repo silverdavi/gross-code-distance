@@ -13,7 +13,7 @@ Both extend to infinite families. The distances of the 144-qubit and 288-qubit g
 
 ![The 1,080 qubits of the first operator on the 768 by 762 torus](operator.svg)
 
-The proof is in [paper/gross-code-distance.pdf](paper/gross-code-distance.pdf) (4 pages).
+The proof is in [paper/gross-code-distance.pdf](paper/gross-code-distance.pdf) (4 pages). The archived version is [doi.org/10.5281/zenodo.25641216](https://doi.org/10.5281/zenodo.25641216).
 
 ## Checks
 
