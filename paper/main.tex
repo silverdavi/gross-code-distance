@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz,enumitem}
+\usepackage[hidelinks,pdftitle={The gross code family has distance below the conjectured value},pdfauthor={David H. Silver}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb{F}}
+\title{The gross code family has distance\\ below the conjectured value}
+\author{David H. Silver \\[3pt]
+  {\normalsize Remiza, Poughkeepsie, NY, USA} \\[1pt]
+  {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Yoder et al.\ define a family of bivariate bicycle codes that contains the $[[144,12,12]]$ gross code and conjecture that its distance is $6(2r+b-1)$ on a torus of size $6(r+b)\times 6r$, for $b\in\{0,1\}$.
+We give an operator of weight 1080 on the $768\times 762$ torus, where the conjecture predicts distance 1524, and one of weight 1428 on the $762\times 756$ torus, where it predicts 1512.
+Both extend to infinite families, so the conjecture is false for infinitely many $r$.
+The smaller of the two codes has 1{,}152{,}144 physical qubits.
+The distances of the gross and two-gross codes are not affected.
+A Lean~4 proof covers the first family.
+\end{abstract}
+
+\section{The conjecture}
+
+A bivariate bicycle code~\cite{bravyi} on an $l\times m$ torus has $2lm$ physical qubits in two blocks of $lm$.
+We write a set of qubits in one block as a polynomial in $R_{l,m}=\F_2[x,y]/(x^l-1,\,y^m-1)$.
+Section~5 of~\cite{yoder} fixes
+\[
+A=1+y+x^{3}y^{-1},\qquad B=1+x+x^{-1}y^{-3},
+\]
+takes $l=6(r+b)$ and $m=6r$ with $b\in\{0,1\}$, and states ``We find $n=72r(r+b)$, $k=12$ and conjecture $d=6(2r+b-1)$.''
+The gross code is $r=b=1$ and the two-gross code is $r=2$, $b=0$.
+
+An X operator is a pair $(u,v)$ of polynomials, one for each block.
+It commutes with every Z check when $uB+vA=0$ in $R_{l,m}$, and it is a product of X checks when $(u,v)=(sA,sB)$ for some $s$.
+If it commutes with every Z check and is not a product of X checks, its weight is an upper bound on the distance.
+
+\begin{theorem}\label{y}
+For every $t\ge1$ and every positive $l$ divisible by 6, the code on the $l\times 762t$ torus has distance at most $1080t$.
+\end{theorem}
+
+\begin{theorem}\label{x}
+For every $t\ge1$ and every positive $m$ divisible by 6, the code on the $762t\times m$ torus has distance at most $1428t$.
+\end{theorem}
+
+For $b=1$ and $r=127t$ the conjectured distance is $1524t$, and Theorem~\ref{y} gives at most $1080t$.
+For $b=1$ and $r=127t-1$ it is $1524t-12$, and Theorem~\ref{x} gives at most $1428t$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.0118cm,y=0.0118cm]
+\draw[gray!70] (0,0) rectangle (768,762);
+\begin{scope}[green!45!black]
+\input{operator}
+\end{scope}
+\node[below] at (384,-4) {$x$, period 768};
+\node[rotate=90,above] at (-4,381) {$y$, period 762};
+\end{tikzpicture}
+\caption{The 1080 qubits of the operator in Theorem~\ref{y} on the $768\times762$ torus. The path is made of 70 copies of the step $S$ and then 4 copies of $K$. Both blocks are drawn together, and the origin is shifted by 260 in $x$.}
+\label{fig}
+\end{figure}
+
+\section{Steps}
+
+We first work in the Laurent ring $\F_2[x^{\pm1},y^{\pm1}]$, without the torus.
+Put
+\[
+P=xy^{3}B=1+(x+x^{2})y^{3},\qquad R=x^{-3}yA=1+x^{-3}(y+y^{2}),\qquad C=(1+x^{3})(1+y).
+\]
+If $u=xy^{3}U$ and $v=x^{-3}yV$, then $uB+vA=UP+VR$, and the weights of $u$ and $U$ agree, as do those of $v$ and $V$.
+A \emph{step} with displacement $(i,j)$ is a pair $(U,V)$ with
+\[
+UP+VR=(1+x^{i}y^{j})\,C .
+\]
+If $(U_1,V_1)$ and $(U_2,V_2)$ are steps with displacements $(i_1,j_1)$ and $(i_2,j_2)$, then
+\[
+\bigl(U_1+x^{i_1}y^{j_1}U_2,\;V_1+x^{i_1}y^{j_1}V_2\bigr)
+\]
+is a step with displacement $(i_1+i_2,\,j_1+j_2)$, because the two copies of $x^{i_1}y^{j_1}C$ cancel.
+Its weight is at most the sum of the two weights.
+
+We use three steps.
+\begin{center}
+\begin{tabular}{lrrrr}
+Step & Displacement & Weight of $U$ & Weight of $V$ & Total\\\hline
+\rule{0pt}{2.6ex}$S$ & $(-2,7)$ & 4 & 4 & 8\\
+$K$ & $(35,68)$ & 104 & 26 & 130\\
+$T$ & $(55,-2)$ & 35 & 67 & 102
+\end{tabular}
+\end{center}
+The first is
+\[
+U_S=1+(1+x+x^{2})y^{3},\qquad V_S=x^{3}(1+y)+(x+x^{4})y^{6}.
+\]
+The other two are listed in the appendix.
+Each is checked by expanding $UP+VR$.
+
+\section{Proofs}
+
+\begin{lemma}\label{nontrivial}
+Let $(u,v)$ satisfy $uB+vA=(1+y^{m})C$ in the Laurent ring, with $6\mid l$ and $m\ge1$.
+Then $(u,v)$ commutes with every Z check on the $l\times m$ torus and is not a product of X checks.
+The same is true if $uB+vA=(1+x^{l})C$, with $6\mid m$ and $l\ge1$.
+\end{lemma}
+
+\begin{proof}
+On the torus $y^{m}=1$, so $uB+vA=0$.
+Suppose $(u,v)=(sA,sB)$ on the torus.
+Work in $\mathcal{K}=\bigl(\F_2[x]/(x^{l}-1)\bigr)[y^{\pm1}]$, where only $x$ is periodic, and lift $s$ to $\mathcal{K}$.
+Then $u=sA+(1+y^{m})p$ and $v=sB+(1+y^{m})q$ for some $p,q\in\mathcal{K}$, and substituting gives
+\[
+(1+y^{m})\,C=(1+y^{m})(pB+qA).
+\]
+Multiplication by $1+y^{m}$ is injective on $\mathcal{K}$, since the term of highest degree in $y$ is moved up by $m$ and nothing cancels it.
+So $C=pB+qA$ in $\mathcal{K}$.
+
+Let $\omega^{2}+\omega+1=0$ in $\F_4$, and evaluate at $x=\omega(1+\epsilon)$, $y=\omega^{2}+\epsilon$ in $\F_4[\epsilon]/(\epsilon^{2})$.
+Here $x^{6}=1$, so the evaluation is defined on $\mathcal{K}$ whenever $6\mid l$.
+We have $x^{3}=x^{-3}=y+y^{2}=1+\epsilon$ and $y^{3}=x+x^{2}=1+\omega\epsilon$, so $P=1+(1+\omega\epsilon)^{2}=0$ and $R=1+(1+\epsilon)^{2}=0$.
+Hence $A=B=0$, and $C=pB+qA$ evaluates to 0.
+But $C=(1+x^{3})(1+y)=\epsilon(1+\omega^{2}+\epsilon)=\omega\epsilon\ne0$, a contradiction.
+
+For the second statement exchange the roles of $x$ and $y$, using $y^{6}=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{y}]
+Join $70t$ copies of $S$ and $4t$ copies of $K$.
+The displacement is
+\[
+70t\,(-2,7)+4t\,(35,68)=(0,762t),
+\]
+and the weight is at most $70t\cdot8+4t\cdot130=1080t$.
+Reducing to the torus cannot increase the weight, and Lemma~\ref{nontrivial} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{x}]
+Join the steps $T,S,T,S,T,S,T,S$ and then ten copies of $T$.
+The displacement is $4(-2,7)+14(55,-2)=(762,0)$.
+The weights add up to $4\cdot8+14\cdot102=1460$, and 16 pairs of equal terms cancel, which leaves 1428.
+Join $t$ copies of the result, and apply Lemma~\ref{nontrivial}.
+\end{proof}
+
+\section{Remarks}
+
+\paragraph{Number of logical qubits.}
+The quotient of the Laurent ring by $(A,B)$ has dimension 13 over $\F_2$, and $x$ and $y$ both have order 762 in it.
+So for $b=0$ and $r$ a multiple of 127 the code has $k=2\cdot13=26$ logical qubits, where~\cite{yoder} gives 12.
+Theorem~\ref{y} also applies to these codes and is below the conjectured $1524t-6$.
+
+\paragraph{The ratio $kd^{2}/n$.}
+If the conjecture were true, this ratio would approach 24 as $r$ grows~\cite{yoder}.
+For $b=1$ and $r=127t$, Theorem~\ref{y} keeps it below $12\cdot1080^{2}/(2\cdot762^{2})<12.06$.
+The gross code has ratio 12.
+
+\paragraph{Open cases.}
+We have no counterexample for $r<126$, and we do not know the exact distance of either code above.
+Steffan and Choe~\cite{steffan} prove that a related family, with $y^{3}$ in place of $y^{-3}$ in $B$, has distance $12r$ on $12r\times12r$ tori.
+The two families agree on the $12\times6$ torus of the gross code and differ on large ones.
+
+\section{Verification}
+
+Two checks are at \url{https://github.com/silverdavi/gross-code-distance}.
+\begin{itemize}[nosep]
+\item \texttt{lean/GrossDistance.lean} proves Theorem~\ref{y} and the failure of the conjecture for $b=1$, $r=127t$, in Lean 4.36.0 without Mathlib. It uses only the three standard axioms of Lean. It does not cover Theorem~\ref{x} or the remarks.
+\item \texttt{verify.py} builds both operators for $t=1$, checks their weights and all Z checks, and shows by Gaussian elimination that they are not products of X checks.
+\end{itemize}
+
+\paragraph{Use of AI.}
+Astra 6.3, an AI model, was given the polynomials and the conjecture and found the first counterexample, with weight 1376 on the $768\times762$ torus, together with the proof of Lemma~\ref{nontrivial}.
+Other AI agents found the steps $K$ and $T$ by simulated annealing and wrote the Lean proof, the programs and the draft of this note.
+
+\begin{thebibliography}{9}
+\bibitem{yoder} T.~J. Yoder, E.~Schoute, P.~Rall, E.~Pritchett, J.~M. Gambetta, A.~W. Cross, M.~Carroll and M.~E. Beverland, Tour de gross: A modular quantum computer based on bivariate bicycle codes, arXiv:2506.03094 (2025).
+\bibitem{bravyi} S.~Bravyi, A.~W. Cross, J.~M. Gambetta, D.~Maslov, P.~Rall and T.~J. Yoder, High-threshold and low-overhead fault-tolerant quantum memory, Nature 627, 778--782 (2024).
+\bibitem{steffan} V.~Steffan and S.~H. Choe, Exact distances of bivariate bicycle codes on large tori, arXiv:2612.37460 (2026).
+\end{thebibliography}
+
+\appendix
+\section{The steps $K$ and $T$}
+
+An entry $j$:~$i_1\,i_2\ldots$ stands for the terms $x^{i_1}y^{j}+x^{i_2}y^{j}+\cdots$.
+{\small\raggedright
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+\input{polynomials}
+\end{description}}
+\end{document}

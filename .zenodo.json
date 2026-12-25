@@ -1,0 +1,19 @@
+{
+  "title": "The gross code family has distance below the conjectured value",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "description": "<p>Yoder et al. (arXiv:2506.03094) define a family of bivariate bicycle codes that contains the [[144,12,12]] gross code and conjecture that its distance is 6(2r+b-1) on a torus of size 6(r+b) by 6r, for b in {0,1}. We give an operator of weight 1080 on the 768 by 762 torus, where the conjecture predicts distance 1524, and one of weight 1428 on the 762 by 756 torus, where it predicts 1512. Both extend to infinite families, so the conjecture is false for infinitely many r. The distances of the gross and two-gross codes are not affected.</p><p>The archive contains the note, a Lean 4 proof of the first family, and a Python check of both operators. Astra 6.3, an AI model, found the first counterexample, and AI agents found the lighter operators and wrote the proof files.</p>",
+  "creators": [
+    {"name": "Silver, David H.", "orcid": "0000-0002-3071-304X", "affiliation": "Remiza"}
+  ],
+  "keywords": ["quantum error correction", "bivariate bicycle codes", "gross code", "quantum LDPC codes", "code distance", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/silverdavi/gross-code-distance", "relation": "isSupplementedBy", "scheme": "url"},
+    {"identifier": "arXiv:2506.03094", "relation": "cites", "scheme": "arxiv"},
+    {"identifier": "arXiv:2612.37460", "relation": "cites", "scheme": "arxiv"}
+  ]
+}

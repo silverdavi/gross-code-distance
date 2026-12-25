@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "The gross code family has distance below the conjectured value"
+message: "Please cite this note if you use the operators or the proof."
+type: software
+authors:
+  - family-names: Silver
+    given-names: "David H."
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+    affiliation: Remiza
+repository-code: "https://github.com/silverdavi/gross-code-distance"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-25"
